@@ -1,12 +1,12 @@
 /* =========================
-   CORE THEME VARIABLES
+   core theme variables
    ========================= */
 
 :root {
   --bg-color: #0b0d12;
   --card-bg: #161922;
   --accent-color: #00ff9d;
-  --accent-glow: rgba(0, 255, 157, 0.2);
+  --accent-glow: color-mix(in srgb, var(--accent-color) 20%, transparent);
   --text-main: #e2e8f0;
   --text-muted: #94a3b8;
   --border-color: #262b38;
@@ -14,12 +14,11 @@
 
 
 /* =========================
-   GLOBAL RESET
+   global reset T_T
    ========================= */
 
 * {
   box-sizing: border-box;
-
   -webkit-border-image: none !important;
   -moz-border-image: none !important;
   border-image: none !important;
@@ -40,7 +39,6 @@ body {
   flex-direction: column;
   align-items: center;
   position: relative;
-  /* Prevents horizontal scrolling */
   overflow-x: hidden;
 }
 
@@ -50,58 +48,53 @@ body {
    ========================= */
 
 .flipper-staging-area {
-    position: relative;
-    width: 100%;
-    max-width: 450px;
-    height: 165px;
-    margin: 10px auto 0 auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    pointer-events: auto;
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  height: 165px;
+  margin: 10px auto 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
 }
 
 .flipper-image {
-    position: absolute;
-    bottom: -15px;
-    width: 420px;
-    height: auto;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(100px); /* Starts pushed down */
-    transition: opacity 0.9s ease-in-out, transform 0.9s ease-in-out;
-    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.8));
-    z-index: 10;
+  position: absolute;
+  bottom: -15px;
+  width: 420px;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(100px);
+  transition: opacity 0.9s ease-in-out, transform 0.9s ease-in-out;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.8));
+  z-index: 10;
 }
 
-/* Floats up smoothly when your mouse enters the empty space below */
 .flipper-staging-area:hover .flipper-image {
-    opacity: 1; 
-    transform: translateY(12px); /* Floats up nicely into view */
+  opacity: 1;
+  transform: translateY(12px);
 }
+
 
 /* =========================
-   MAIN CONTAINER bro
+   MAIN CONTAINER
    ========================= */
 
 .container {
   width: 85%;
   max-width: 850px;
-
   margin-top: 50px;
   padding: 40px;
-
   background: var(--card-bg);
-
   border: 3px solid var(--accent-color);
   border-radius: 14px;
-
   position: relative;
   z-index: 2;
-
   box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.5),
-    0 0 20px rgba(0, 255, 157, 0.12);
+    0 0 22px color-mix(in srgb, var(--accent-color) 16%, transparent);
 }
 
 .container > * {
@@ -111,56 +104,45 @@ body {
 
 
 /* =========================
-   HEADINGS bro
+   headings
    ========================= */
 
 h1 {
   color: var(--text-main);
-
   font-size: 1.8rem;
   font-weight: 700;
-
   margin-top: 5px;
   margin-bottom: 20px;
 }
 
 
 /* =========================
-   SEARCH BAR easy
+   SEARCH BAR
    ========================= */
 
 .search-bar {
   display: flex;
-
   gap: 10px;
   margin-bottom: 20px;
-
   position: relative;
   z-index: 2;
 }
 
 
 /* =========================
-   TEXT INPUT brooo
+   TEXT INPUT
    ========================= */
 
 input[type="text"] {
   flex: 1;
   min-width: 0;
-
   padding: 12px 16px;
-
   background: var(--bg-color);
-
   border: 1px solid var(--border-color);
   border-radius: 6px;
-
   color: var(--text-main);
-
   font-size: 1rem;
-
   outline: none;
-
   transition:
     border-color 0.18s ease,
     box-shadow 0.18s ease,
@@ -173,10 +155,9 @@ input[type="text"]::placeholder {
 
 input[type="text"]:focus {
   border-color: var(--accent-color);
-
   box-shadow:
-    0 0 8px var(--accent-glow),
-    0 0 16px rgba(0, 255, 157, 0.08);
+    0 0 8px color-mix(in srgb, var(--accent-color) 25%, transparent),
+    0 0 16px color-mix(in srgb, var(--accent-color) 10%, transparent);
 }
 
 
@@ -186,18 +167,13 @@ input[type="text"]:focus {
 
 button {
   padding: 12px 24px;
-
   background: var(--accent-color);
   color: #000;
-
   font-weight: 700;
   font-size: 0.95rem;
-
   border: none;
   border-radius: 6px;
-
   cursor: pointer;
-
   transition:
     transform 0.12s ease,
     box-shadow 0.18s ease,
@@ -207,16 +183,12 @@ button {
 
 button:hover {
   transform: translateY(-2px);
-
-  box-shadow:
-    0 0 12px rgba(0, 255, 157, 0.35);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent-color) 40%, transparent);
 }
 
 button:active {
   transform: scale(0.98);
-
-  box-shadow:
-    0 0 15px rgba(0, 255, 157, 0.45);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent-color) 50%, transparent);
 }
 
 
@@ -226,95 +198,72 @@ button:active {
 
 .player-frame {
   display: block;
-
   width: 100%;
   height: 480px;
-
   border: 1px solid var(--border-color);
   border-radius: 8px;
-
   background: #000;
-
   position: relative;
   z-index: 2;
 }
 
 
 /* =========================
-   FOOTER
+   footer
    ========================= */
 
 .footer {
   margin-top: auto;
-
   padding: 30px 20px;
-
   color: var(--text-muted);
-
   font-size: 0.95rem;
   text-align: center;
-
   opacity: 0.7;
-
   letter-spacing: 1px;
-
   z-index: 2;
 }
 
 
 /* =========================
-   HOW TO USE BUTTON
+   HOW TO USE button
    ========================= */
 
 .info-btn {
   position: fixed;
-
   bottom: 20px;
   right: 30px;
-
   background: var(--card-bg);
   color: var(--accent-color);
-
   border: 0;
   border-radius: 8px;
-
   padding: 10px 18px;
-
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-weight: bold;
   font-size: 0.9rem;
-
   text-decoration: none;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   line-height: 1;
-
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.35),
-    0 0 18px rgba(0, 255, 157, 0.28);
-
+    0 0 18px color-mix(in srgb, var(--accent-color) 30%, transparent);
   transition:
     background 0.18s ease,
     color 0.18s ease,
     box-shadow 0.18s ease,
     transform 0.12s ease;
-
   z-index: 100;
 }
 
 .info-btn:hover {
   background: var(--accent-color);
   color: #000;
-
   transform: translateY(-2px);
-
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
-    0 0 18px rgba(0, 255, 157, 0.45),
-    0 0 32px rgba(0, 255, 157, 0.22);
+    0 0 18px color-mix(in srgb, var(--accent-color) 45%, transparent),
+    0 0 32px color-mix(in srgb, var(--accent-color) 25%, transparent);
 }
 
 .info-btn:focus {
@@ -323,64 +272,47 @@ button:active {
 
 
 /* =========================
-   SIDE DECOR
+   SIDE DECOR THAT MIGHT NEED CRAP ARANO
    ========================= */
 
 .side-decor {
   position: fixed;
-
   top: 0;
   bottom: 0;
-
   width: 50px;
-
   display: flex;
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
-
   font-size: 2.2rem;
-
   color: var(--accent-color);
-
   text-shadow:
     0 0 15px var(--accent-color),
     0 0 25px var(--accent-color);
-
   user-select: none;
-
   z-index: 1;
   pointer-events: none;
-
   overflow: visible;
 }
 
 .side-decor::before {
   content: "";
-
   position: absolute;
   inset: -8px;
-
-  background:
-    radial-gradient(
-      circle at center,
-      rgba(0, 255, 157, 0.08),
-      transparent 40%
-    );
-
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--accent-color) 10%, transparent),
+    transparent 45%
+  );
   filter: blur(8px);
-
   border-radius: 12px;
-
   z-index: 0;
 }
 
 .side-decor p {
   margin: 0;
-
   position: relative;
   z-index: 2;
-
   animation: pulse 3s infinite alternate;
 }
 
@@ -400,14 +332,10 @@ button:active {
 @keyframes pulse {
   0% {
     opacity: 0.5;
-
-    text-shadow:
-      0 0 8px var(--accent-color);
+    text-shadow: 0 0 8px var(--accent-color);
   }
-
   100% {
     opacity: 1;
-
     text-shadow:
       0 0 22px var(--accent-color),
       0 0 30px var(--accent-color);
@@ -416,54 +344,44 @@ button:active {
 
 
 /* =========================
-   CLASSROOM GRID
+   CLASSROOM GRID & FEATURE ITEMS
    ========================= */
 
 .classroom-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(auto-fit, minmax(280px, 1fr));
-
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
-
   max-width: 900px;
-
   margin: 0 auto;
 }
 
-
-/* =========================
-   FEATURE ITEMS
-   ========================= */
+.feature-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
 
 .feature-item {
-  background: var(--card-bg);
-
-  padding: 18px;
-
+  background: var(--bg-color);
+  padding: 16px 18px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   gap: 20px;
-
   transition:
-    transform 0.12s ease,
+    transform 0.14s ease,
     box-shadow 0.18s ease,
     border-color 0.18s ease;
 }
 
 .feature-item:hover {
   transform: translateY(-4px);
-
-  border-color: rgba(0, 255, 157, 0.3);
-
+  border-color: color-mix(in srgb, var(--accent-color) 45%, transparent);
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.5);
+    0 10px 26px rgba(0, 0, 0, 0.5),
+    0 0 14px color-mix(in srgb, var(--accent-color) 15%, transparent);
 }
 
 .feature-item strong {
@@ -472,7 +390,6 @@ button:active {
 
 .feature-item span {
   color: var(--text-muted);
-
   text-align: right;
 }
 
@@ -483,19 +400,14 @@ button:active {
 
 .info-container {
   max-width: 700px;
-
   text-align: left;
-
   padding: 38px;
 }
 
 .info-content {
   color: var(--text-main);
-
   font-size: 1.05rem;
-
   line-height: 1.6;
-
   margin: 20px 0;
 }
 
@@ -505,9 +417,7 @@ button:active {
 
 .info-content h2 {
   color: var(--accent-color);
-
   font-size: 1.1rem;
-
   margin-top: 0;
   margin-bottom: 8px;
 }
@@ -518,74 +428,26 @@ button:active {
 
 .info-content code {
   background: #262b38;
-
   padding: 3px 7px;
-
   border-radius: 4px;
-
   color: var(--accent-color);
-
   font-family: monospace;
 }
 
-
-/* =========================
-   FEATURE LIST
-   ========================= */
-
-.feature-list {
-  display: grid;
-
-  gap: 10px;
-
-  margin-top: 15px;
-}
-
-.feature-item {
-  display: flex;
-
-  justify-content: space-between;
-  align-items: center;
-
-  gap: 20px;
-
-  padding: 12px 14px;
-
-  background: var(--bg-color);
-
-  border: 1px solid var(--border-color);
-
-  border-radius: 6px;
-}
-
-
-/* =========================
-   INFO PAGE BACK BUTTON
-   ========================= */
-
 .back-button-container {
   margin-top: 30px;
-
   text-align: center;
 }
 
 .info-back-btn {
   display: inline-block;
-
   padding: 12px 24px;
-
   background: var(--accent-color);
   color: #000;
-
   font-weight: bold;
-
   border-radius: 6px;
-
   text-decoration: none;
-
-  box-shadow:
-    0 0 15px rgba(0, 255, 157, 0.15);
-
+  box-shadow: 0 0 15px color-mix(in srgb, var(--accent-color) 20%, transparent);
   transition:
     transform 0.12s ease,
     box-shadow 0.18s ease;
@@ -593,14 +455,12 @@ button:active {
 
 .info-back-btn:hover {
   transform: translateY(-2px);
-
-  box-shadow:
-    0 0 22px rgba(0, 255, 157, 0.45);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent-color) 45%, transparent);
 }
 
 
 /* =========================
-   PANIC UI
+   whats up bro
    ========================= */
 
 #panicUI {
@@ -613,12 +473,9 @@ button:active {
    ========================= */
 
 @media (max-width: 700px) {
-
   .container {
     width: 92%;
-
     padding: 22px;
-
     margin-top: 30px;
   }
 
@@ -637,7 +494,6 @@ button:active {
   .info-btn {
     bottom: 12px;
     right: 20px;
-
     padding: 8px 14px;
   }
 
@@ -651,10 +507,8 @@ button:active {
 
   .feature-item {
     flex-direction: column;
-
     align-items: flex-start;
-
-    gap: 5px;
+    gap: 8px;
   }
 
   .feature-item span {
